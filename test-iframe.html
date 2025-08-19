@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test CCA Iframe Loading</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 20px;
+            font-family: Arial, sans-serif;
+        }
+        h1 {
+            color: #333;
+        }
+        iframe {
+            width: 100%;
+            height: 600px;
+            border: 2px solid #3b82f6;
+            border-radius: 8px;
+            margin-top: 20px;
+        }
+        .status {
+            padding: 10px;
+            margin: 10px 0;
+            border-radius: 4px;
+        }
+        .success {
+            background: #10b981;
+            color: white;
+        }
+        .error {
+            background: #ef4444;
+            color: white;
+        }
+        .loading {
+            background: #f59e0b;
+            color: white;
+        }
+    </style>
+</head>
+<body>
+    <h1>CCA Iframe Test Page</h1>
+    <p>This page tests if contractorschoiceagency.com pages can be loaded in an iframe.</p>
+    
+    <div id="status" class="status loading">Loading Indiana contractor insurance page...</div>
+    
+    <iframe 
+        id="test-iframe"
+        src="https://contractorschoiceagency.com/states/indiana-contractor-insurance"
+        title="Indiana Contractor Insurance"
+        onload="handleLoad()"
+        onerror="handleError()">
+    </iframe>
+    
+    <h2>Direct Links (for comparison):</h2>
+    <ul>
+        <li><a href="https://contractorschoiceagency.com/states/indiana-contractor-insurance" target="_blank">Indiana - CCA Site</a></li>
+        <li><a href="https://contractorschoiceagency.com/states/montana-contractor-insurance" target="_blank">Montana - CCA Site</a></li>
+        <li><a href="state-map.html?state=IN&name=Indiana">Test State Map - Indiana</a></li>
+        <li><a href="state-map.html?state=MT&name=Montana">Test State Map - Montana</a></li>
+    </ul>
+    
+    <h2>Console Output:</h2>
+    <pre id="console-output"></pre>
+    
+    <script>
+        const output = document.getElementById('console-output');
+        const status = document.getElementById('status');
+        
+        function log(message) {
+            const timestamp = new Date().toISOString();
+            output.textContent += `[${timestamp}] ${message}\n`;
+            console.log(message);
+        }
+        
+        function handleLoad() {
+            log('✅ Iframe loaded successfully!');
+            status.textContent = '✅ Success! The CCA page loaded in the iframe.';
+            status.className = 'status success';
+            
+            // Try to access iframe content (will fail if cross-origin)
+            try {
+                const iframe = document.getElementById('test-iframe');
+                const iframeDoc = iframe.contentDocument || iframe.contentWindow.document;
+                log('Iframe document title: ' + iframeDoc.title);
+            } catch (e) {
+                log('⚠️ Cannot access iframe content (expected for cross-origin): ' + e.message);
+            }
+        }
+        
+        function handleError() {
+            log('❌ Iframe failed to load');
+            status.textContent = '❌ Error: The iframe could not load the CCA page.';
+            status.className = 'status error';
+        }
+        
+        // Log initial attempt
+        log('Attempting to load CCA Indiana page in iframe...');
+        log('URL: https://contractorschoiceagency.com/states/indiana-contractor-insurance');
+        
+        // Set a timeout to check if it loads
+        setTimeout(() => {
+            const iframe = document.getElementById('test-iframe');
+            if (!iframe.contentWindow || iframe.contentWindow.length === 0) {
+                log('⚠️ Iframe appears to be empty after 5 seconds');
+            }
+        }, 5000);
+    </script>
+</body>
+</html>
