@@ -954,7 +954,7 @@
             <div class="grid-3">
                 <!-- Blog Post 1 -->
                 <div style="background: white; border-radius: 0.5rem; box-shadow: 0 1px 3px rgba(0,0,0,0.1); overflow: hidden;">
-                    <div style="height: 200px; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);"></div>
+                    <img src="images/blog-feature-1.webp" alt="DOT Compliance Guide" style="width: 100%; height: 200px; object-fit: cover;" loading="lazy">
                     <div style="padding: 1.5rem;">
                         <h3 style="font-size: 1.25rem; font-weight: bold; margin-bottom: 0.5rem;">
                             <a href="blog/dot-compliance-road-paving-contractors.html" style="color: #1a202c; text-decoration: none;">DOT Compliance Guide for Road Paving Contractors</a>
@@ -967,7 +967,7 @@
                 
                 <!-- Blog Post 2 -->
                 <div style="background: white; border-radius: 0.5rem; box-shadow: 0 1px 3px rgba(0,0,0,0.1); overflow: hidden;">
-                    <div style="height: 200px; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);"></div>
+                    <img src="images/blog-feature-2.webp" alt="Equipment Breakdown Coverage" style="width: 100%; height: 200px; object-fit: cover;" loading="lazy">
                     <div style="padding: 1.5rem;">
                         <h3 style="font-size: 1.25rem; font-weight: bold; margin-bottom: 0.5rem;">
                             <a href="blog/equipment-breakdown-coverage-paving-contractors.html" style="color: #1a202c; text-decoration: none;">Equipment Breakdown Insurance for Pavers</a>
@@ -980,7 +980,7 @@
                 
                 <!-- Blog Post 3 -->
                 <div style="background: white; border-radius: 0.5rem; box-shadow: 0 1px 3px rgba(0,0,0,0.1); overflow: hidden;">
-                    <div style="height: 200px; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);"></div>
+                    <img src="images/blog-feature-3.webp" alt="Pollution Liability Insurance" style="width: 100%; height: 200px; object-fit: cover;" loading="lazy">
                     <div style="padding: 1.5rem;">
                         <h3 style="font-size: 1.25rem; font-weight: bold; margin-bottom: 0.5rem;">
                             <a href="blog/pollution-liability-asphalt-contractors.html" style="color: #1a202c; text-decoration: none;">Pollution Liability for Asphalt Operations</a>
@@ -1300,9 +1300,9 @@
                 new CCAInteractiveMap('cca-state-map', {
                     height: '500px',
                     backgroundColor: '#f0f9ff',
-                    availableColor: '#3b82f6',
-                    hoverColor: '#1e40af',
-                    unavailableColor: '#e2e8f0',
+                    availableColor: '#0066CC',
+                    hoverColor: '#004499',
+                    unavailableColor: '#0066CC',
                     openInNewTab: false, // Changed to false to use our custom handler
                     showTooltip: true,
                     onStateClick: function(stateCode, stateName, url) {
@@ -1320,7 +1320,7 @@
                         
                         // Redirect to our internal state viewer page (using relative path)
                         // This keeps users on our site with our navigation visible
-                        window.location.href = `state-map.html?state=${stateCode}&name=${encodeURIComponent(stateName)}`;
+                        if (url) { window.open(url, '_blank', 'noopener,noreferrer'); }
                         
                         // Prevent default navigation
                         return false;
